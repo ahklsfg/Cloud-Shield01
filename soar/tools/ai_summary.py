@@ -32,7 +32,7 @@ PROVIDER_ENV = "CLOUDSHIELD_LLM_PROVIDER"
 API_KEY_ENV = "ANTHROPIC_API_KEY"
 PROVIDER = "anthropic"
 
-# Messages API, per the claude-api skill (cURL reference).
+# Messages API (cURL reference).
 ENDPOINT = "https://api.anthropic.com/v1/messages"
 ALLOWED_HOSTS = frozenset({"api.anthropic.com"})
 MODEL = "claude-opus-5-5"

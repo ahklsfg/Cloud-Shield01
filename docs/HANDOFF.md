@@ -458,7 +458,7 @@ The build sandbox blocked `registry.terraform.io` and `semgrep.dev`, and interce
 ### Next
 
 1. Review/merge **#1 → #2 → #3 → #4**. CODEOWNERS now asks S2 + S1 on auth/config/Dockerfile/compose, and S2 + S3 on soc/, decoy/, grc/ and `app-integration.tf`.
-2. Repo admin: add the required check **`gate: app (lint + typecheck + test + build)`** (runbook `repo-admin-setup.md`); set `ENFORCE_GATES=true` once `scripts/gate-selftest.sh all` is green (now including the dockerfile seeds). Install the Claude GitHub App on the repo if PR events should reach agent sessions.
+2. Repo admin: add the required check **`gate: app (lint + typecheck + test + build)`** (runbook `repo-admin-setup.md`); set `ENFORCE_GATES=true` once `scripts/gate-selftest.sh all` is green (now including the dockerfile seeds).
 3. First lab apply with `container_image` + `enable_edge`: deploy the SPA (`docs/runbooks/spa-deploy.md`), create each tenant's first admin (`tenant-provisioning.md`, tenant-id format D7, onboarding D26), work through the verify list. Decoy flags stay off until verify items 1–3 pass.
 4. Before the demo: have every `verify` legal item checked against the official text, or present it explicitly as unverified.
 5. Follow-ups recorded in ADR-0006: a WAF-corroborated decoy block, an audit-stream tamper consumer, STS session tags with `dynamodb:LeadingKeys`, a separate SOC read service, GuardDuty Malware Protection for uploads, and a decoy attack sim.

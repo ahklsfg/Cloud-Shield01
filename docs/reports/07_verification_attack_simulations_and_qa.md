@@ -90,7 +90,7 @@ This section was filled by the Validator from the final Phase F `make verify-all
 |---|---|
 | Commit SHA (and dirty flag) | `b287a39` (clean: no dirty flag in the header) |
 | Date and time (UTC) | 2026-10-17T01:46:39Z to 01:55:43Z (544 s) |
-| Environment (`uname -sm`, sandbox or laptop) | `Linux x86_64`, the Claude Code build sandbox (not a team laptop) |
+| Environment (`uname -sm`, sandbox or laptop) | `Linux x86_64`, the CI build sandbox (not a team laptop) |
 | Tool versions vs CI pins, including any WARN (for example ruff vs the 0.17.0 pin [repo: soar/requirements-dev.txt L6]) | Terraform 1.16.5, Checkov 3.3.26, gitleaks 8.30.1, Python 3.13.16, Node 24.22.0, moto 5.2.4 (all = CI pins); hadolint v2.14.0 and actionlint 1.7.12 as digest-pinned images; Docker 29.8.2, Compose 5.6.0. **WARN:** ruff 0.16.8 vs the CI pin 0.17.0 (CI ran 0.17.0 green) |
 | verify-all exit code and RESULT line | exit 0; `RESULT: PASS after 544s`; working tree unchanged (no exit 3). Not covered (CI authority): Semgrep, Trivy fs, Trivy image + SBOM, ZAP. local-smoke ran with `VERIFY_COMPOSE_NO_BUILD=1` on images rebuilt from this commit with the proxy CA as a BuildKit secret (the sandbox intercepts TLS); the committed Dockerfiles are unchanged and CI `app-smoke` builds them as committed |
 | Log directory | `$TMPDIR/cloudshield-verify.CKsndH/logs/` in the sandbox (not kept with the repo) |

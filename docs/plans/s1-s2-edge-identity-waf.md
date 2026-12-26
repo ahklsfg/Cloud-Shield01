@@ -276,7 +276,7 @@ Not granted anywhere: `wafv2:UpdateWebACL`, `wafv2:Delete*`, `wafv2:CreateIPSet`
   - Input = a **redacted** projection: finding type, resource type, status, MTTC, action step names. Regex scrubbing replaces ARNs, 12-digit account ids, IPv4/IPv6, emails, `AKIA` / `ASIA` key ids and bucket names with placeholders. Raw evidence and rows are never sent.
   - Goes through `core/http.py` with the allow-list `{"api.anthropic.com"}`.
   - Output is labelled "AI-generated, advisory". Any error degrades to "AI summary unavailable"; exit codes are unchanged.
-  - **The Builder must load the `claude-api` skill before writing this**, for the model id and request shape.
+  - Follow the Anthropic Messages API reference for the model id and request shape.
 - **Tests:** an autouse fixture patches `socket.socket` / `urllib.request.urlopen` to raise. The hook is tested with an injected fake opener: redaction, opt-in gating, failure degradation.
 
 ## 6. Sims, CI, docs and ownership
@@ -415,7 +415,7 @@ Not granted anywhere: `wafv2:UpdateWebACL`, `wafv2:Delete*`, `wafv2:CreateIPSet`
 9. **SOAR core:** `Finding` (`source`, ECS, IP) → guard (tests first) → `Settings` / contract.
 10. **PB-04** + tests → **PB-05** (block + harvester) + tests → `list_expired_blocks`.
 11. `modules/soar` (playbooks.tf, edge-bus.tf, state-machine.tf) + mock and IAM suites → `local_router`, sims d/e, parity test.
-12. **Enhancements:** `core/http.py` → notifier (+ notify.tf, packager) → `core/attack.py` + report triage + IaC snippet → LLM hook (**load the `claude-api` skill first**).
+12. **Enhancements:** `core/http.py` → notifier (+ notify.tf, packager) → `core/attack.py` + report triage + IaC snippet → LLM hook.
 13. Checkov to 0 failed; coverage ≥ 95%.
 14. Docs: ADR-0004, ADR-0005, ADR-0002, READMEs, HANDOFF §12, runbooks, CODEOWNERS, `app/README`.
 
