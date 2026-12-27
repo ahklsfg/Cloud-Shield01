@@ -59,31 +59,29 @@ CloudShield protects a multi-tenant document API on AWS with two complementary d
 
 ## Architecture
 
+**Shift-left and the protected workload.** Every change passes the security gates before it reaches `main` and is deployed.
+
+```mermaid
+flowchart LR
+    DEV[Developer PR] --> GATES["Security gates<br/>secrets · SAST · SCA<br/>IaC · image · DAST"]
+    GATES --> MAIN[main branch]
+    MAIN -. deploys .-> API["docs-api on<br/>ECS Fargate"]
+    USER[Users] --> EDGE["CloudFront + WAF<br/>API Gateway + Cognito"]
+    EDGE --> API
+    API --> DATA[("DynamoDB + S3<br/>KMS-encrypted")]
+```
+
+**Shift-right (SOAR).** Workload telemetry feeds GuardDuty, and each finding passes the safety guard before any playbook runs.
+
 ```mermaid
 flowchart TB
-    subgraph SL["Shift-left: CI/CD"]
-        DEV[Developer PR] --> GATES["Security gates<br/>secrets · SAST · SCA · IaC · image · DAST"]
-        GATES --> MAIN[main branch]
-    end
-
-    subgraph APP["Protected workload"]
-        USER[Users] --> EDGE["CloudFront + WAF<br/>API Gateway + Cognito"]
-        EDGE --> API["docs-api on ECS Fargate"]
-        API --> DATA[("DynamoDB + S3<br/>KMS-encrypted")]
-    end
-
-    subgraph SR["Shift-right: SOAR"]
-        GD[GuardDuty] --> EB[EventBridge]
-        EB --> SFN["Step Functions<br/>cs-ir-router"]
-        SFN --> GUARD{Safety guard}
-        GUARD -->|allowed| PB["Playbooks<br/>PB-01 … PB-05"]
-        GUARD -->|refused| SNS[SNS / ChatOps]
-        PB --> EVID[("Evidence bucket<br/>Object Lock")]
-        PB --> SNS
-    end
-
-    MAIN -. deploys .-> APP
-    APP -. telemetry .-> GD
+    GD[GuardDuty] --> EB[EventBridge]
+    EB --> SFN["Step Functions<br/>cs-ir-router"]
+    SFN --> GUARD{Safety guard}
+    GUARD -->|allowed| PB["Playbooks<br/>PB-01 … PB-05"]
+    GUARD -->|refused| SNS[SNS / ChatOps]
+    PB --> EVID[("Evidence bucket<br/>Object Lock")]
+    PB --> SNS
 ```
 
 ### Trust boundaries
