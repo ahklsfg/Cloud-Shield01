@@ -42,7 +42,7 @@ CloudShield protects a multi-tenant document API on AWS with two complementary d
 
 | Loop | What it does |
 |---|---|
-| **Shift-left (prevention)** | A GitHub Actions pipeline with six security gates (secrets, SAST, SCA, IaC, container image, DAST) plus `soar` and `app` correctness gates. Insecure code, dependencies, infrastructure and images are stopped before they reach `main`. |
+| **Shift-left (prevention)** | A GitHub Actions pipeline with six security gates (secrets, SAST, SCA, IaC, container image, DAST) plus `soar` and `app` correctness gates. Findings on insecure code, dependencies, infrastructure and images are reported, and block the merge once [enforcement](#gate-enforcement) is on. |
 | **Shift-right (response)** | GuardDuty → EventBridge → Step Functions (`cs-ir-router`) → Lambda playbooks. Designed to contain incidents automatically and capture forensic evidence afterwards. Containment is automated; eradication remains human-approved. |
 
 **Target:** contain an incident in under **60 seconds** (Mean Time to Contain, defined in [ADR-0002 §3](docs/adr/0002-module-map-and-scaffold-strategy.md)).
@@ -59,7 +59,7 @@ CloudShield protects a multi-tenant document API on AWS with two complementary d
 
 ## Architecture
 
-**Shift-left and the protected workload.** Every change passes the security gates before it reaches `main` and is deployed.
+**Shift-left and the protected workload.** Pull requests run through the security gates before merge. Gates start fail-open and block merges once `ENFORCE_GATES` is set and `main` is protected.
 
 ```mermaid
 flowchart LR
