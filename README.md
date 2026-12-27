@@ -60,7 +60,7 @@ CloudShield protects a multi-tenant document API on AWS with two complementary d
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph SL["Shift-left: CI/CD"]
         DEV[Developer PR] --> GATES["Security gates<br/>secrets · SAST · SCA · IaC · image · DAST"]
         GATES --> MAIN[main branch]
